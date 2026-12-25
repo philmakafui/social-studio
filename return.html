@@ -1,0 +1,12 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex">
+<title>Returning to Social Studio</title><link rel="icon" href="icon.png"><link rel="stylesheet" href="style.css">
+<script>
+// Passes a finished sign-in to Social Studio on this computer. The address is fixed, and nothing is stored.
+const got = new URLSearchParams(location.search), pass = new URLSearchParams();
+for (const k of ['code', 'state', 'error', 'error_description']) if (got.has(k)) pass.set(k, got.get(k));
+if (pass.has('state')) location.replace('http://localhost:4870/callback/return/?' + pass);
+</script></head>
+<body><header><a class="brand" href="./"><img src="icon.png" alt="" width="36" height="36">Social Studio</a><nav aria-label="Main"><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></header>
+<main><h1>Returning to Social Studio</h1><p class="lead">This page finishes a sign-in and takes you back to Social Studio on your computer.</p><p>If nothing happens, make sure Social Studio is running, then connect again from its Accounts page.</p></main></body></html>
